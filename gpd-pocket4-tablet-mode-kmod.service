@@ -1,0 +1,12 @@
+[Unit]
+Description=GPD Pocket 4 kernel tablet mode switch
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/sbin/modprobe gpd_pocket4_tablet_mode
+ExecStop=/sbin/rmmod gpd_pocket4_tablet_mode
+
+[Install]
+WantedBy=multi-user.target
